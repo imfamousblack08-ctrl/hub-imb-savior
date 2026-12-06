@@ -1,0 +1,11 @@
+{
+  "name": "@imb-labs/ledger-audit-verifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency W3C Web Crypto Ed25519 ledger verifier and Merkle proof bundle exporter by IMB Labs / The Total Authority LLC",
+  "scripts": {
+    "build:viewer": "../node_modules/.bin/esbuild src/viewer.ts --bundle --format=esm --target=es2022 --outfile=public/viewer.js",
+    "test": "node --import ../node_modules/tsx/dist/loader.mjs --test tests/ledger.test.ts"
+  }
+}

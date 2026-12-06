@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IMB Labs — Standalone W3C Web Crypto Ledger Audit Portal</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --surface: #131c31;
+        --border: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --verified-bg: #052e16;
+        --verified-border: #16a34a;
+        --verified-text: #4ade80;
+        --tampered-bg: #450a0a;
+        --tampered-border: #dc2626;
+        --tampered-text: #f87171;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 1rem 2rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.875rem;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+        text-decoration: underline;
+      }
+      .btn {
+        background: #f8fafc;
+        color: #0f172a;
+        border: 1px solid #f8fafc;
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--border);
+      }
+      main {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      .header-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      h1 {
+        margin: 0.25rem 0 0.5rem;
+        font-size: 1.75rem;
+        letter-spacing: -0.02em;
+      }
+      .meta-line {
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+      .verdict-badge {
+        display: inline-block;
+        padding: 0.5rem 0.875rem;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 0.8125rem;
+        border: 1px solid var(--border);
+      }
+      .verdict-verified {
+        background: var(--verified-bg);
+        border-color: var(--verified-border);
+        color: var(--verified-text);
+      }
+      .verdict-tampered {
+        background: var(--tampered-bg);
+        border-color: var(--tampered-border);
+        color: var(--tampered-text);
+      }
+      .summary-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+        padding: 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 2rem;
+      }
+      .summary-label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 0.25rem;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.8125rem;
+        word-break: break-all;
+      }
+      .table-wrap {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow-x: auto;
+        background: var(--surface);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.8125rem;
+      }
+      th, td {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .num-col {
+        text-align: right;
+      }
+      .row-badge {
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 0.75rem;
+      }
+      .row-verified {
+        background: var(--verified-bg);
+        border: 1px solid var(--verified-border);
+        color: var(--verified-text);
+      }
+      .row-tampered {
+        background: var(--tampered-bg);
+        border: 1px solid var(--tampered-border);
+        color: var(--tampered-text);
+      }
+      .empty-cell {
+        text-align: center;
+        color: var(--muted);
+        padding: 2rem;
+      }
+      .highlighted-row {
+        background: rgba(22, 163, 74, 0.14);
+      }
+      footer {
+        max-width: 1280px;
+        margin: 2rem auto;
+        padding: 1rem 2rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">IMB Labs</div>
+      <nav class="nav-links">
+        <a href="/">Interactive Console</a>
+        <a href="/v1/ledger/pubkey">Public Key JSON</a>
+        <a href="/v1/ledger/entries?limit=50">Raw Entries JSON</a>
+        <a href="/healthz">Health Probe</a>
+      </nav>
+      <button id="export-bundle-btn" class="btn" disabled>Export Signed Audit Bundle (.json)</button>
+    </header>
+
+    <main>
+      <div class="header-row">
+        <div>
+          <div class="meta-line">
+            <span id="issuer-brand">IMB Labs / The Total Authority LLC</span>
+            <span> · </span>
+            <span id="tenant-label">Tenant Chain: default</span>
+            <span> · </span>
+            <span id="checked-count">Initializing…</span>
+          </div>
+          <h1>Client-Side Cryptographic Receipt Audit</h1>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span id="chain-verdict" class="verdict-badge">Initializing…</span>
+          <button id="refresh-audit-btn" class="btn btn-secondary">Re-Verify Chain</button>
+        </div>
+      </div>
+
+      <section class="summary-strip" aria-label="Cryptographic digests">
+        <div>
+          <div class="summary-label">Chain-Head Digest (SHA-256)</div>
+          <div id="chain-head-digest" class="mono">—</div>
+        </div>
+        <div>
+          <div class="summary-label">Merkle Root (RFC 6962 SHA-256)</div>
+          <div id="merkle-root-digest" class="mono">—</div>
+        </div>
+        <div>
+          <div class="summary-label">Ed25519 Verification Key (Raw 32-Byte)</div>
+          <div id="pubkey-hex" class="mono">—</div>
+        </div>
+      </section>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="num-col">Seq</th>
+              <th>Web Crypto Verdict</th>
+              <th>Stripe Event</th>
+              <th>Prev Hash</th>
+              <th>Entry Hash</th>
+              <th>Timestamp (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="entries-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer>
+      IMB Labs / The Total Authority LLC · Independent client-side verification via globalThis.crypto.subtle (Ed25519 + SHA-256 + RFC 8785 JCS).
+    </footer>
+
+    <script type="module" src="/viewer/viewer.js"></script>
+  </body>
+</html>

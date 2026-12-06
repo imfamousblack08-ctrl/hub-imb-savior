@@ -1,0 +1,6 @@
+{
+  "name": "IMB Labs Cryptographic Ledger & Audit Portal",
+  "description": "Zero-trust Ed25519 hash-chained payment ledger, hardened Stripe webhook verifier, W3C Web Crypto browser audit portal, and B2B teardown kit by IMB Labs / The Total Authority LLC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
